@@ -1,0 +1,90 @@
+[
+  {
+    "action": "arrange-lottery-layout",
+    "data": {
+      "layout_id": "lottery-demo",
+      "drafts": [
+        {"draft_id": "t5", "topic": "transport", "length_role": "short", "words": 5},
+        {"draft_id": "t6", "topic": "transport", "length_role": "long", "words": 6},
+        {"draft_id": "s5", "topic": "services", "length_role": "short", "words": 5},
+        {"draft_id": "s6", "topic": "services", "length_role": "long", "words": 6}
+      ],
+      "actor": "scheduler",
+      "at": 1796680000
+    },
+    "expect": {
+      "short_words": 5,
+      "long_words": 6,
+      "plate_words": 11,
+      "lots_per_plate": 2,
+      "target_lots_per_draft": 3,
+      "drawn_lot_number": null,
+      "printed_lot_numbers": []
+    }
+  },
+  {
+    "action": "arrange-lottery-layout",
+    "data": {
+      "layout_id": "lottery-demo",
+      "drafts": [
+        {"draft_id": "t5", "topic": "transport", "length_role": "short", "words": 5},
+        {"draft_id": "t6", "topic": "transport", "length_role": "long", "words": 6},
+        {"draft_id": "s5", "topic": "services", "length_role": "short", "words": 5},
+        {"draft_id": "s6", "topic": "services", "length_role": "long", "words": 6}
+      ],
+      "actor": "scheduler",
+      "at": 1796680000
+    },
+    "expect": {
+      "plate_words": 11
+    }
+  },
+  {
+    "action": "draw-lottery-lot",
+    "data": {"layout_id": "lottery-demo", "actor": "drawer", "at": 1796680600},
+    "expect": {"layout_id": "lottery-demo", "drawn_by": "drawer"}
+  },
+  {
+    "action": "withdraw-lottery-draft",
+    "data": {
+      "layout_id": "lottery-demo",
+      "draft_id": "s5",
+      "actor": "clerk",
+      "recorded_at": 1796681000,
+      "note": "late withdrawal before press"
+    },
+    "expect": {"draft_id": "s5", "recorded_by": "clerk"}
+  },
+  {
+    "action": "inspect-lottery-layout",
+    "data": {"layout_id": "lottery-demo"},
+    "expect": {"layout_id": "lottery-demo", "withdrawn_drafts": ["s5"]}
+  },
+  {
+    "action": "redeem-lottery-lot",
+    "data": {
+      "layout_id": "lottery-demo",
+      "lot_number": 1,
+      "actor": "press",
+      "at": 1796682000,
+      "note": "press run with substitute"
+    },
+    "expect": {"lot_number": 1, "printed": true, "reason": "substitute_pair", "substituted": true}
+  },
+  {
+    "action": "redeem-lottery-lot",
+    "data": {
+      "layout_id": "lottery-demo",
+      "lot_number": 1,
+      "actor": "press",
+      "at": 1796682001,
+      "note": "duplicate press attempt"
+    },
+    "expect": {"lot_number": 1, "printed": true, "already_redeemed": true}
+  },
+  {
+    "action": "list-lottery-layouts",
+    "data": {"limit": 10},
+    "expect": {"limit": 10}
+  }
+]

@@ -156,3 +156,71 @@ Content-Type: application/json
   },
   "issue": "december-round"
 }
+
+###
+
+# Lottery plate arrangement. Expected HTTP 200: six lots, three plates,
+# two short-lot and two surplus-lot drafts in the readback.
+POST {{base}}/v1/actions/arrange-lottery-layout
+Content-Type: application/json
+
+{
+  "layout_id": "lottery-demo",
+  "drafts": [
+    {"draft_id": "t5", "topic": "transport", "length_role": "short", "words": 5},
+    {"draft_id": "t6", "topic": "transport", "length_role": "long", "words": 6},
+    {"draft_id": "s5", "topic": "services", "length_role": "short", "words": 5},
+    {"draft_id": "s6", "topic": "services", "length_role": "long", "words": 6}
+  ],
+  "actor": "scheduler",
+  "at": 1796680000
+}
+
+###
+
+# Equally likely draw over lots 1-6. Expected HTTP 200.
+POST {{base}}/v1/actions/draw-lottery-lot
+Content-Type: application/json
+
+{
+  "layout_id": "lottery-demo",
+  "actor": "drawer",
+  "at": 1796680600
+}
+
+###
+
+# Late withdrawal recorded before redemption. Expected HTTP 200.
+POST {{base}}/v1/actions/withdraw-lottery-draft
+Content-Type: application/json
+
+{
+  "layout_id": "lottery-demo",
+  "draft_id": "s5",
+  "actor": "clerk",
+  "recorded_at": 1796681000,
+  "note": "late withdrawal before press"
+}
+
+###
+
+# Redeem one lot; a surviving draft uses an active substitute plate.
+# Repeating this request returns already_redeemed=true and never prints twice.
+POST {{base}}/v1/actions/redeem-lottery-lot
+Content-Type: application/json
+
+{
+  "layout_id": "lottery-demo",
+  "lot_number": 1,
+  "actor": "press",
+  "at": 1796682000,
+  "note": "press run"
+}
+
+###
+
+# Full traceability readback. Expected HTTP 200.
+POST {{base}}/v1/actions/inspect-lottery-layout
+Content-Type: application/json
+
+{"layout_id": "lottery-demo"}

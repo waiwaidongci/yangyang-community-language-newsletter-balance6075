@@ -45,6 +45,7 @@ service/             业务服务包
     feeds.py           Compile source rows into immutable releases and activate them conditionally.
     handoffs.py        Turn one live recommendation into a reviewed handoff, booking its claim atomically.
     language_balance.py Balance language coverage, deadlines and available reading space for the next issue.
+    lottery.py         Lottery plate arrangement: six equally likely lots, three two-lot plates, late withdrawals and at-most-once redemption.
     operations.py      Track source-independent live facts, including timestamped corrections and removals.
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
     workflow.py        Bind the online feed, facts, planning and review operations.

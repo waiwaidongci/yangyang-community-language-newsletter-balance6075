@@ -1,5 +1,5 @@
 """Bind the online feed, facts, planning and review operations."""
-from . import feeds, handoffs, operations, planning
+from . import feeds, handoffs, lottery, operations, planning
 from . import language_balance as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     operations.configure(db)
     planning.configure(db)
     handoffs.configure(db)
+    lottery.configure(db)
 
 
 def stage(db, data):
@@ -48,6 +49,12 @@ ACTIONS = {
     "facts-at": operations.by_subject,
     "feed-fact-changes": operations.changes,
     "compare-live-facts": operations.reconcile,
+    "arrange-lottery-layout": lottery.arrange,
+    "draw-lottery-lot": lottery.draw,
+    "withdraw-lottery-draft": lottery.withdraw,
+    "redeem-lottery-lot": lottery.redeem,
+    "inspect-lottery-layout": lottery.inspect,
+    "list-lottery-layouts": lottery.list_layouts,
     **rules.ACTIONS,
 }
 
